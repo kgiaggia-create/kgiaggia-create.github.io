@@ -1114,6 +1114,22 @@
           Initialize Clearance ➔
         </button>
 </form>
+<div class="mt-5 space-y-3">
+<div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-950 border border-slate-700/80" role="tablist" aria-label="Login or create account">
+<button type="button" id="loginTabBtn" role="tab" aria-selected="true" onclick="toggleSignupPanel(false)" class="py-3 px-3 rounded-lg bg-cyan-400 text-slate-950 font-display font-bold text-sm tracking-wider uppercase shadow-lg shadow-cyan-500/20">Log In</button>
+<button type="button" id="signupTabBtn" role="tab" aria-selected="false" onclick="toggleSignupPanel(true)" class="py-3 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 border border-cyan-500/40 text-cyan-200 font-display font-bold text-sm tracking-wider uppercase">Create Account</button>
+</div>
+<div id="signupPanel" class="hidden rounded-xl border border-cyan-500/40 bg-slate-950/90 p-4 space-y-3">
+  <div><h3 class="font-display text-lg font-bold text-white">Request an Agent Account</h3><p class="font-mono text-[11px] text-slate-400 mt-1">An Admin must approve your request before you can log in.</p></div>
+  <form id="signupForm" class="space-y-3">
+    <input id="signupUsername" maxlength="32" autocomplete="username" required type="text" placeholder="Choose a username" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2.5 text-sm font-mono text-white" />
+    <input id="signupPassword" minlength="8" maxlength="128" autocomplete="new-password" required type="password" placeholder="Choose a password (8+ characters)" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2.5 text-sm font-mono text-white" />
+    <input id="signupPasswordConfirm" minlength="8" maxlength="128" autocomplete="new-password" required type="password" placeholder="Confirm password" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2.5 text-sm font-mono text-white" />
+    <div id="signupMessage" class="hidden rounded-lg px-3 py-2 text-xs font-mono"></div>
+    <div class="flex gap-2"><button type="submit" class="flex-1 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold font-mono text-xs py-2.5 cursor-pointer">Submit Request</button><button type="button" onclick="toggleSignupPanel(false)" class="rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-mono text-xs px-4 py-2.5 cursor-pointer">Cancel</button></div>
+  </form>
+</div>
+</div>
 <div class="mt-6 pt-5 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-mono text-slate-500">
 <span id="loginSyncStatus">● CLOUD FIRESTORE LIVE</span>
 <span class="text-slate-500">SYSTEM OWNER LOCK: ACTIVE</span>
@@ -1390,6 +1406,7 @@
 <span class="px-2 py-1 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 font-bold">LOW</span>
 </div>
 </div>
+<div id="accountRequestsAssignmentsPanel" class="hidden glass-panel rounded-2xl p-6 space-y-3 border-l-4 border-l-cyan-400"></div>
 <div class="space-y-4" id="myAssignmentsList"></div>
 </section>
 <!-- TAB 04: HIGH COUNCIL -->
@@ -1447,6 +1464,7 @@
 <span class="font-mono text-xs uppercase tracking-widest text-amber-400" id="cmdPanelRoleTag">ADMINISTRATIVE TASK DISPATCHER</span>
 <h2 class="font-display text-2xl font-bold text-white mt-0.5">Assign Star Missions &amp; Review Submissions</h2>
 </div>
+<div id="accountRequestsCmdPanel" class="hidden glass-panel rounded-2xl p-6 space-y-3 border-l-4 border-l-cyan-400"></div>
 <div class="glass-panel rounded-2xl p-6 space-y-3 border-l-4 border-l-emerald-400" id="cmdSubmissionsPanel">
 <div class="flex items-center justify-between gap-3">
 <h3 class="font-display text-xl font-bold text-white">📥 Submissions waiting for your review</h3>
@@ -2111,6 +2129,7 @@
       "assignments": [],
       "resolutions": [],
       "demotionRequests": [],
+      "accountRequests": [],
       "messages": [],
       "directMessages": [],
       "directMessagesClearedAt": 0,
@@ -2630,6 +2649,7 @@
         assignments: (Array.isArray(raw.assignments) ? raw.assignments : []).filter(a => a && SAFE_ID.test(String(a.id)) && a.status !== "APPROVED" && !deletedAssignmentIds.includes(a.id)),
         resolutions: (Array.isArray(raw.resolutions) ? raw.resolutions : []).filter(r => r && SAFE_ID.test(String(r.id)) && !deletedResolutionIds.includes(r.id)),
         demotionRequests: (Array.isArray(raw.demotionRequests) ? raw.demotionRequests : []).filter(r => r && /^[A-Za-z0-9_.:-]{1,80}$/.test(String(r.id))).slice(-100),
+        accountRequests: (Array.isArray(raw.accountRequests) ? raw.accountRequests : []).filter(r => r && SAFE_ID.test(String(r.id)) && r.status === "PENDING" && typeof r.username === "string" && typeof r.temporaryPassword === "string").slice(-100),
         messages: mergedMessages,
         directMessages: mergedDirectMessages,
         directMessagesClearedAt,
@@ -3298,11 +3318,14 @@
         (sigs.myOpenVoteCount > 0 || latestSeen.councilSig !== sigs.councilSig);
       setTabDotVisibility("council", hasCouncilUpdate);
 
-      const hasCmdUpdate =
+      const hasAccountRequests = admin && (appState.accountRequests || []).some(r => r && r.status === "PENDING");
+      if (hasAccountRequests && activeTab !== "cmd" && activeTab !== "assignments") setTabDotVisibility("cmd", true);
+      const hasCmdUpdate = hasAccountRequests || (
         (admin || juniorAdmin) &&
         activeTab !== "cmd" &&
         sigs.cmdSig !== "" &&
-        latestSeen.cmdSig !== sigs.cmdSig;
+        latestSeen.cmdSig !== sigs.cmdSig
+      );
       setTabDotVisibility("cmd", hasCmdUpdate);
 
       const hasRosterUpdate =
@@ -3338,7 +3361,7 @@
     // STATE PERSISTENCE & MULTI-LAYER VAULT SYNC
     // =========================================================
     function rememberCloudIds(data) {
-      ["assignments", "resolutions", "users", "demotionRequests", "emergencyRequests"].forEach(k => {
+      ["assignments", "resolutions", "users", "demotionRequests", "emergencyRequests", "accountRequests"].forEach(k => {
         lastCloudIds[k] = new Set((Array.isArray(data && data[k]) ? data[k] : []).map(x => x && x.id).filter(Boolean));
       });
     }
@@ -3374,6 +3397,7 @@
       out.assignments = mergeById(local.assignments, cloud.assignments, lastCloudIds.assignments, id => !deletedAssignmentIds.includes(id))
         .filter(a => a && !deletedAssignmentIds.includes(a.id));
       out.emergencyRequests = mergeById(local.emergencyRequests, cloud.emergencyRequests, lastCloudIds.emergencyRequests);
+      out.accountRequests = mergeById(local.accountRequests, cloud.accountRequests, lastCloudIds.accountRequests).filter(r => r && r.status === "PENDING");
       const cloudDem = new Map((Array.isArray(cloud.demotionRequests) ? cloud.demotionRequests : []).filter(r => r && r.id).map(r => [r.id, r]));
       out.demotionRequests = mergeById(local.demotionRequests, cloud.demotionRequests, lastCloudIds.demotionRequests).map(r => {
         const c = cloudDem.get(r.id);
@@ -5555,7 +5579,108 @@
     // =========================================================
     // TAB 03: MY ASSIGNMENTS & COUNCIL VOTES
     // =========================================================
+
+    // =========================================================
+    // ADMIN-APPROVED ACCOUNT SIGNUP
+    // =========================================================
+    function toggleSignupPanel(show) {
+      const panel = document.getElementById("signupPanel");
+      const loginForm = document.getElementById("loginForm");
+      const loginTab = document.getElementById("loginTabBtn");
+      const signupTab = document.getElementById("signupTabBtn");
+      if (panel) panel.classList.toggle("hidden", !show);
+      if (loginForm) loginForm.classList.toggle("hidden", !!show);
+      if (loginTab) {
+        loginTab.setAttribute("aria-selected", String(!show));
+        loginTab.className = show
+          ? "py-3 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 font-display font-bold text-sm tracking-wider uppercase"
+          : "py-3 px-3 rounded-lg bg-cyan-400 text-slate-950 font-display font-bold text-sm tracking-wider uppercase shadow-lg shadow-cyan-500/20";
+      }
+      if (signupTab) {
+        signupTab.setAttribute("aria-selected", String(!!show));
+        signupTab.className = show
+          ? "py-3 px-3 rounded-lg bg-cyan-400 text-slate-950 font-display font-bold text-sm tracking-wider uppercase shadow-lg shadow-cyan-500/20"
+          : "py-3 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 border border-cyan-500/40 text-cyan-200 font-display font-bold text-sm tracking-wider uppercase";
+      }
+      const msg = document.getElementById("signupMessage");
+      if (msg) { msg.classList.add("hidden"); msg.textContent = ""; }
+    }
+
+    function setSignupMessage(message, isError = false) {
+      const el = document.getElementById("signupMessage");
+      if (!el) return;
+      el.textContent = message;
+      el.className = `rounded-lg px-3 py-2 text-xs font-mono ${isError ? "bg-red-500/10 border border-red-500/30 text-red-300" : "bg-emerald-500/10 border border-emerald-500/30 text-emerald-300"}`;
+    }
+
+    async function submitAccountRequest(event) {
+      event.preventDefault();
+      const username = String(document.getElementById("signupUsername")?.value || "").trim();
+      const password = String(document.getElementById("signupPassword")?.value || "");
+      const confirm = String(document.getElementById("signupPasswordConfirm")?.value || "");
+      if (!/^[A-Za-z0-9_. -]{3,32}$/.test(username)) { setSignupMessage("Use 3–32 letters, numbers, spaces, dots, underscores or hyphens.", true); return; }
+      if (password.length < 8 || password.length > 128) { setSignupMessage("Password must be between 8 and 128 characters.", true); return; }
+      if (password !== confirm) { setSignupMessage("The passwords do not match.", true); return; }
+      if (!isCloudConnected()) { setSignupMessage("Cloud connection is unavailable. Please try again when Firebase is connected.", true); return; }
+      const nameTaken = (appState.users || []).some(u => String(u.username).toLowerCase() === username.toLowerCase());
+      const requestExists = (appState.accountRequests || []).some(r => String(r.username).toLowerCase() === username.toLowerCase());
+      if (nameTaken || requestExists) { setSignupMessage("That username is already in use or awaiting approval.", true); return; }
+      const id = (crypto && crypto.randomUUID) ? crypto.randomUUID() : `acct_${Date.now().toString(36)}_${Math.random().toString(36).slice(2,8)}`;
+      if (!Array.isArray(appState.accountRequests)) appState.accountRequests = [];
+      appState.accountRequests.push({ id, username, temporaryPassword: password, status: "PENDING", requestedAt: Date.now() });
+      const ok = await persistState(true, true);
+      if (ok === false) {
+        appState.accountRequests = appState.accountRequests.filter(r => r.id !== id);
+        setSignupMessage("Could not save your request to Firebase. Please try again.", true);
+        return;
+      }
+      const form = document.getElementById("signupForm");
+      if (form) form.reset();
+      setSignupMessage("Request submitted. An Admin must approve it before the account can be used.");
+      renderAll();
+    }
+
+    function renderAccountRequests() {
+      const actor = getCurrentUser();
+      const isAdmin = isAdminUser(actor);
+      const requests = isAdmin ? (appState.accountRequests || []).filter(r => r && r.status === "PENDING") : [];
+      ["accountRequestsCmdPanel", "accountRequestsAssignmentsPanel"].forEach(id => {
+        const panel = document.getElementById(id);
+        if (!panel) return;
+        panel.classList.toggle("hidden", !isAdmin || requests.length === 0);
+        if (!isAdmin || requests.length === 0) { panel.innerHTML = ""; return; }
+        panel.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2"><h3 class="font-display text-xl font-bold text-white">New Account Requests</h3><span class="font-mono text-xs text-cyan-300">${requests.length} PENDING</span></div><p class="font-mono text-[11px] text-amber-200">Temporary passwords are visible only while requests are pending. Approving stores a password hash and removes the temporary password.</p><div class="space-y-3">${requests.map(r => `<div class="rounded-xl bg-slate-950/70 border border-slate-700 p-4 space-y-2"><div class="flex flex-wrap items-center justify-between gap-2"><div><div class="font-mono text-sm font-bold text-white">${escapeHtml(r.username)}</div><div class="font-mono text-[10px] text-slate-400">Requested ${new Date(Number(r.requestedAt)||Date.now()).toLocaleString()}</div></div><span class="font-mono text-[10px] text-amber-300">PENDING</span></div><div class="font-mono text-xs text-cyan-200 break-all">Temporary password: <strong>${escapeHtml(r.temporaryPassword)}</strong></div><div class="flex gap-2 justify-end"><button type="button" onclick="declineAccountRequest('${escapeHtml(r.id)}')" class="px-3 py-1.5 rounded-lg bg-red-500/15 border border-red-500/40 text-red-300 font-mono text-xs cursor-pointer">Decline</button><button type="button" onclick="approveAccountRequest('${escapeHtml(r.id)}')" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-mono text-xs cursor-pointer">Approve &amp; Create Account</button></div></div>`).join("")}</div>`;
+      });
+    }
+
+    async function approveAccountRequest(requestId) {
+      if (!requireAdminAccess()) return;
+      const request = (appState.accountRequests || []).find(r => r.id === requestId && r.status === "PENDING");
+      if (!request) return;
+      const username = String(request.username || "").trim();
+      if ((appState.users || []).some(u => String(u.username).toLowerCase() === username.toLowerCase())) { showToast("That username has since been taken. Decline this request and ask the applicant to choose another.", "error"); return; }
+      const user = { id: `agent_${Date.now().toString(36)}_${Math.random().toString(36).slice(2,8)}`, username, stars: 1, isAdmin: false, isJuniorAdmin: false, isSeniorAdmin: false, councilRoles: [] };
+      await setUserPassword(user, request.temporaryPassword);
+      appState.users.push(user);
+      appState.accountRequests = appState.accountRequests.filter(r => r.id !== requestId);
+      renderAll();
+      const saved = await persistState(true, true);
+      if (saved === false) showToast("Account was created locally, but cloud save failed. Check Firebase before relying on it.", "error");
+      else showToast(`Account created for ${username}. The temporary password has been cleared; admins can change it in Roster Control.`, "success");
+    }
+
+    async function declineAccountRequest(requestId) {
+      if (!requireAdminAccess()) return;
+      const req = (appState.accountRequests || []).find(r => r.id === requestId);
+      if (!req) return;
+      appState.accountRequests = appState.accountRequests.filter(r => r.id !== requestId);
+      await persistState(true, true);
+      renderAll();
+      showToast(`Account request for ${req.username} declined and removed.`, "info");
+    }
+
     function renderMyAssignments(user) {
+      renderAccountRequests();
       const container = document.getElementById("myAssignmentsList");
       if (!container) return;
 
@@ -6000,6 +6125,7 @@
     }
 
     function renderAssignmentCmd() {
+      renderAccountRequests();
       renderDemotionPanel();
       const actor = getCurrentUser();
       const fullAdmin = isAdminUser(actor);
@@ -7270,6 +7396,8 @@
     // =========================================================
     function initPortal() {
       // 1. Login Form with 4-Attempt 1-Minute Lockout & Tactical Decryption Screen
+      const signupForm = document.getElementById("signupForm");
+      if (signupForm) signupForm.addEventListener("submit", submitAccountRequest);
       const loginForm = document.getElementById("loginForm");
       if (loginForm) {
         loginForm.addEventListener("submit", async (e) => {
