@@ -708,7 +708,7 @@
 #landingScreen { background:#f4f7f8; color:#14232b; background-image:linear-gradient(180deg,#eaf5f7 0%,#f7f8f6 38%,#eef3f1 100%); }
 #landingScreen > header { position:sticky; top:0; z-index:60; background:rgba(12,31,41,.94); border-color:rgba(255,255,255,.12); box-shadow:0 8px 30px rgba(8,25,34,.16); }
 #landingScreen main { max-width:1120px; padding-top:0; padding-bottom:70px; gap:0; }
-#landingScreen .public-hero { min-height:clamp(500px,76vh,760px); margin:0 calc((1120px - 100vw)/2); padding:90px max(24px,calc((100vw - 1050px)/2)) 62px; position:relative; isolation:isolate; overflow:hidden; background:linear-gradient(100deg,rgba(3,17,27,.94) 0%,rgba(4,25,37,.78) 55%,rgba(4,25,37,.48) 100%),url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=2200&q=90') center 48%/cover no-repeat; text-align:left; align-items:flex-start; }
+#landingScreen .public-hero { min-height:clamp(500px,76vh,760px); margin:0 calc((1120px - 100vw)/2); padding:90px max(24px,calc((100vw - 1050px)/2)) 62px; position:relative; isolation:isolate; overflow:hidden; background:linear-gradient(100deg,rgba(3,17,27,.94) 0%,rgba(4,25,37,.78) 55%,rgba(4,25,37,.48) 100%),url('https://images.unsplash.com/photo-1503372263504-5652b96bcbdf?auto=format&fit=crop&w=2200&q=90') center 48%/cover no-repeat; text-align:left; align-items:flex-start; }
 #landingScreen .public-hero-title { text-align:left; font-size:clamp(3.5rem,9vw,7.6rem)!important; color:#fff; background:none; -webkit-text-fill-color:#fff; text-shadow:0 8px 35px rgba(0,0,0,.45); max-width:950px; }
 #landingScreen .public-hero p { color:#e4eef1; font-family:Inter,sans-serif; font-size:clamp(14px,1.5vw,18px); line-height:1.8; max-width:680px; text-align:left; }
 #landingScreen .public-hero > div:first-child { background:rgba(6,29,39,.42); border:1px solid rgba(255,255,255,.34); color:#d9f5f2; border-radius:2px; }
@@ -739,8 +739,9 @@
 #landingScreen .public-entry-button { margin-top:28px; padding:15px 22px; border:1px solid #9bd8d0; color:#fff; background:transparent; font:800 12px Inter,sans-serif; letter-spacing:.12em; transition:background .25s,transform .25s; }
 #landingScreen .public-entry-button:hover { background:#1b5960; transform:translateY(-3px); }
 #landingScreen footer { background:#0b2029; border-color:#29444c; color:#a9bdc1; }
-#landingScreen .public-story-section { opacity:0; transform:translateY(28px); transition:opacity .75s ease,transform .75s cubic-bezier(.2,.8,.2,1); }
-#landingScreen .public-story-section.public-visible { opacity:1; transform:none; }
+/* Keep public-page content visible even if scroll animations fail or are unavailable. */
+#landingScreen .public-story-section,
+#landingScreen .public-story-section.public-visible { opacity:1 !important; visibility:visible !important; transform:none !important; transition:none !important; }
 @media(max-width:700px) {
  #landingScreen .public-hero { margin:0 -16px; padding:80px 24px 55px; min-height:560px; }
  #landingScreen .public-feature-row { grid-template-columns:1fr; gap:14px; }
@@ -757,7 +758,7 @@
 #landingScreen main p, #landingScreen main li { color:#344750 !important; }
 #landingScreen main h1, #landingScreen main h2, #landingScreen main h3,
 #landingScreen main h4 { color:#142a35 !important; text-shadow:none; }
-#landingScreen .public-hero { background-image:linear-gradient(100deg,rgba(3,17,27,.96) 0%,rgba(4,25,37,.84) 58%,rgba(4,25,37,.62) 100%),url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=2200&q=90') !important; }
+#landingScreen .public-hero { background-image:linear-gradient(100deg,rgba(3,17,27,.96) 0%,rgba(4,25,37,.84) 58%,rgba(4,25,37,.62) 100%),url('https://images.unsplash.com/photo-1503372263504-5652b96bcbdf?auto=format&fit=crop&w=2200&q=90') !important; }
 #landingScreen .public-hero-title { color:#fff !important; -webkit-text-fill-color:#fff !important; text-shadow:0 5px 24px rgba(0,0,0,.55) !important; }
 #landingScreen .public-hero p { color:#f0f5f7 !important; text-shadow:0 2px 8px rgba(0,0,0,.5); }
 #landingScreen .public-hero > div:first-child { color:#f3fbfc !important; background:rgba(3,18,27,.78) !important; border-color:rgba(255,255,255,.55) !important; }
@@ -986,7 +987,7 @@
 <div class="public-story-section public-story-split" id="public-introduction">
 <div class="space-y-2">
 <p class="font-mono text-[10px] uppercase tracking-[.28em] text-cyan-300">Public Information File // Toronto, Ontario</p>
-<h3 class="font-display text-2xl sm:text-3xl font-bold text-white">A General Introduction to the Agency and Its Administrative Office</h3><figure class="public-image-figure"><img alt="Close-up of a computer motherboard with electronic components" class="public-editorial-image" loading="lazy" src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&amp;fit=crop&amp;w=1800&amp;q=90"/><figcaption>HARDWARE // SYSTEM COMPONENTS</figcaption></figure>
+<h3 class="font-display text-2xl sm:text-3xl font-bold text-white">A General Introduction to the Agency and Its Administrative Office</h3><figure class="public-image-figure"><img alt="Toronto skyline with the CN Tower rising above the waterfront" class="public-editorial-image" loading="lazy" src="https://images.unsplash.com/photo-1681701071885-472d44ab90d0?auto=format&amp;fit=crop&amp;w=1800&amp;q=90"/><figcaption>TORONTO // WATERFRONT SKYLINE</figcaption></figure>
 </div>
 <p class="text-slate-300 leading-8 text-sm sm:text-base">The Kurtis Gravin Intelligence Agency, commonly referred to as KGIA throughout its internal records and public information materials, is presented as an organisation based in Toronto, Ontario, Canada. Toronto is a large and diverse city with a substantial range of neighbourhoods, institutions, businesses, transportation services, public facilities, and administrative districts. The agency's fictional administrative office is described as operating within this broad metropolitan setting, where the ordinary requirements of record keeping, communication, scheduling, staff coordination, and the maintenance of organised information can be considered in a consistent and methodical manner. This introductory description is intentionally general. It provides visitors with a basic point of reference before they proceed to the login area, and it does not disclose private addresses, confidential personnel information, or restricted internal records.</p>
 <p class="text-slate-300 leading-8 text-sm sm:text-base">Toronto is recognised for its mixture of commercial, residential, educational, cultural, and civic spaces. The city's size means that different organisations may have different administrative needs depending on their responsibilities, the number of people they coordinate, and the type of information they maintain. In this setting, KGIA uses a structured fictional organisation model to represent how a group may arrange its records and internal responsibilities. The model includes an administrative structure, a defined ranking arrangement, a collection of agency information pages, and a number of tools intended to keep routine tasks organised. These descriptions are included as general background information for visitors who may be unfamiliar with the name KGIA or with the layout of this website.</p>
@@ -1021,7 +1022,7 @@
 <p class="text-slate-300 leading-8 text-sm sm:text-base">The agency therefore encourages visitors to treat this page as a general directory and introduction. It explains the broad setting of the fictional organisation, describes the reason for using a structured portal, and provides context for the role and rank terminology that may appear after login. It is not a substitute for the specific instructions shown in an authorised account, and it does not attempt to describe every internal process in exhaustive technical detail. Some information is more appropriately presented at the point where it is needed.</p>
 </div>
 <div class="public-story-section public-story-section-wide" id="public-toronto">
-<h3 class="font-display text-2xl font-bold text-white">Toronto Setting and General Public Information</h3><figure class="public-image-figure"><img alt="Abstract digital circuitry and glowing electronic pathways" class="public-editorial-image" loading="lazy" src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&amp;fit=crop&amp;w=1800&amp;q=90"/><figcaption>TECHNOLOGY // CONNECTED SYSTEMS</figcaption></figure>
+<h3 class="font-display text-2xl font-bold text-white">Toronto Setting and General Public Information</h3><figure class="public-image-figure"><img alt="Toronto skyline and CN Tower viewed across Lake Ontario" class="public-editorial-image" loading="lazy" src="https://images.unsplash.com/photo-1503372263504-5652b96bcbdf?auto=format&amp;fit=crop&amp;w=1800&amp;q=90"/><figcaption>TORONTO // CN TOWER AND LAKE ONTARIO</figcaption></figure>
 <p class="text-slate-300 leading-8 text-sm sm:text-base">Toronto provides the fictional setting for the agency's public identity. As Ontario's capital, the city is associated with a wide range of public institutions, commercial organisations, educational facilities, cultural venues, and transportation connections. It contains many different communities and neighbourhoods, each with its own local character and everyday routines. A public-facing organisation based in Toronto would therefore be part of a large urban environment in which clear communication and orderly administration are useful in many different contexts.</p>
 <p class="text-slate-300 leading-8 text-sm sm:text-base">The city is also a place where people regularly move between work, school, public services, shopping areas, parks, and community spaces. These everyday activities form part of the wider background against which the fictional KGIA office is presented. The agency's public information does not identify a real office location or suggest that the organisation is an actual government department. The Toronto reference is part of the website's fictional setting and provides a recognisable geographic context for the welcome material.</p>
 <p class="text-slate-300 leading-8 text-sm sm:text-base">Visitors may be familiar with Toronto already, or they may be reading this page from somewhere else. In either case, the information is intended to be straightforward. The agency name, the public welcome material, and the login terminal are presented as parts of a single website. A visitor can read the available descriptions at their own pace, return to the beginning of the page, or proceed to the login screen if they have an account. No special action is required simply to read the public information.</p>
@@ -1248,26 +1249,26 @@
 <span class="tab-label"><span class="tab-num">05</span><span class="tab-name">Assignment Cmd</span></span>
 <span class="hidden tab-notif-dot bg-amber-400 shadow-[0_0_8px_#fbbf24]" id="tabDot-cmd" title="Submitted Mission Awaiting Approval"></span>
 </button>
-<button class="tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider transition cursor-pointer text-slate-400 hover:text-white hover:bg-slate-800/60 border border-transparent whitespace-nowrap" id="tabBtn-pov" onclick="switchTab('pov')" type="button">
-<span class="tab-label"><span class="tab-num">06</span><span class="tab-name">Agent POV</span></span>
-</button>
+
 <button class="tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider transition cursor-pointer text-slate-400 hover:text-white hover:bg-slate-800/60 border border-transparent whitespace-nowrap" id="tabBtn-roster" onclick="switchTab('roster')" type="button">
-<span class="tab-label"><span class="tab-num">07</span><span class="tab-name">Roster Control</span></span>
+<span class="tab-label"><span class="tab-num">06</span><span class="tab-name">Roster Control</span></span>
 <span class="hidden tab-notif-dot bg-cyan-400 shadow-[0_0_8px_#7fdcf5]" id="tabDot-roster" title="Roster Updated"></span>
 </button>
 <button class="hidden tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider transition cursor-pointer text-slate-400 hover:text-white hover:bg-slate-800/60 border border-transparent whitespace-nowrap" id="tabBtn-activity" onclick="switchTab('activity')" type="button">
-<span class="tab-label"><span class="tab-num">08</span><span class="tab-name">Activity Monitor</span></span>
+<span class="tab-label"><span class="tab-num">07</span><span class="tab-name">Activity Monitor</span></span>
 </button>
 <button class="hidden tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider transition cursor-pointer text-slate-400 hover:text-white hover:bg-slate-800/60 border border-transparent whitespace-nowrap" id="tabBtn-ranks" onclick="switchTab('ranks')" type="button">
-<span class="tab-label"><span class="tab-num">09</span><span class="tab-name">Rank &amp; Name Cmd</span></span>
+<span class="tab-label"><span class="tab-num">08</span><span class="tab-name">Rank &amp; Name Cmd</span></span>
 </button>
+
+<button class="hidden tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider transition cursor-pointer text-slate-400 hover:text-white hover:bg-slate-800/60 border border-transparent whitespace-nowrap" id="tabBtn-sitecontrol" onclick="switchTab('sitecontrol')" type="button">
+<span class="tab-label"><span class="tab-num">09</span><span class="tab-name">Site Control</span></span>
+</button>
+<button class="tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider transition cursor-pointer text-slate-400 hover:text-white hover:bg-slate-800/60 border border-transparent whitespace-nowrap hidden" id="tabBtn-publicpage" onclick="switchTab('publicpage')" type="button"><span class="tab-label"><span class="tab-num">10</span><span class="tab-name">Public Page Editor</span></span></button>
 <!-- RANK 25+ EXCLUSIVE EMERGENCY TAB -->
 <button class="hidden tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider transition cursor-pointer text-red-400 hover:text-red-300 hover:bg-red-950/40 border border-transparent whitespace-nowrap" id="tabBtn-emergency" onclick="switchTab('emergency')" type="button">
-<span class="tab-label"><span class="tab-num tab-num-red">🚨</span><span class="tab-name">Emergency</span></span>
+<span class="tab-label"><span class="tab-num tab-num-red">11</span><span class="tab-name">Emergency 🚨</span></span>
 <span class="hidden tab-notif-dot bg-red-500 shadow-[0_0_10px_#ef4444]" id="tabDot-emergency" title="Active Emergency"></span>
-</button>
-<button class="hidden tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider transition cursor-pointer text-slate-400 hover:text-white hover:bg-slate-800/60 border border-transparent whitespace-nowrap" id="tabBtn-sitecontrol" onclick="switchTab('sitecontrol')" type="button">
-<span class="tab-label"><span class="tab-num">10</span><span class="tab-name">Site Control</span></span>
 </button>
 </nav>
 </header>
@@ -1523,19 +1524,8 @@
 <div class="space-y-4" id="adminMissionReviewList"></div>
 </div>
 </section>
-<!-- TAB 06: AGENT POV MONITOR (ADMIN) -->
-<section class="hidden space-y-6" id="view-pov">
-<div class="glass-panel hud-card-hover rounded-2xl p-6 border border-cyan-500/30">
-<span class="font-mono text-xs uppercase tracking-widest text-cyan-400">SURVEILLANCE &amp; POV INSPECTION</span>
-<h2 class="font-display text-2xl font-bold text-white mt-0.5">Agent POV Monitor</h2>
-<p class="text-xs font-mono text-slate-400 mt-1">Select any agent to inspect their exact portal view, rank stats, and active mission status.</p>
-</div>
-<div class="glass-panel rounded-2xl p-6 space-y-4">
-<label class="block font-mono text-xs text-slate-400 mb-1">Select Agent to Monitor</label>
-<select class="w-full sm:w-72 rounded-lg bg-slate-950 border border-slate-700 px-3 py-2.5 font-mono text-sm text-cyan-300 focus:outline-none" id="povSelectUser" onchange="renderPovMonitor()"></select>
-</div>
-<div class="glass-panel rounded-2xl p-6 space-y-6" id="povMonitorDisplay"></div>
-</section>
+
+
 <!-- TAB 07: ROSTER CONTROL (ADMIN) -->
 <section class="hidden space-y-6" id="view-roster">
 <div class="glass-panel hud-card-hover rounded-2xl p-6 border border-amber-500/30">
@@ -1761,6 +1751,29 @@
 <div class="space-y-3" id="siteReopenRequestsList"><p class="font-mono text-xs text-slate-400">No pending requests.</p></div>
 </div>
 </section>
+<section class="hidden space-y-6" id="view-publicpage">
+  <div class="glass-panel rounded-2xl p-6 border border-cyan-500/30">
+    <span class="font-mono text-xs uppercase tracking-widest text-cyan-300">DIRECTOR ADMIN ONLY</span>
+    <h2 class="font-display text-3xl font-bold text-white mt-1">Public Page Editor</h2>
+    <p class="font-mono text-xs text-slate-400 mt-2">Edit the public welcome page visitors see before login. Publish saves changes to the shared Firebase state so connected visitors see the updated page.</p>
+  </div>
+  <div class="glass-panel rounded-2xl p-6 border border-slate-700 space-y-5">
+    <div class="flex flex-wrap items-center justify-between gap-3"><div><h3 class="font-display text-xl font-bold text-white">Opening Section</h3><p class="text-xs text-slate-400 mt-1">Main headline and introduction shown at the top.</p></div><span id="publicPageSyncStatus" class="font-mono text-[10px] text-amber-300">DRAFT</span></div>
+    <div><label class="block font-mono text-xs text-slate-400 mb-1">Main headline</label><input id="publicPageHeroTitle" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2.5 text-white" maxlength="180" /></div>
+    <div><label class="block font-mono text-xs text-slate-400 mb-1">Short introduction</label><textarea id="publicPageHeroSubtitle" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2.5 text-white" rows="3" maxlength="700"></textarea></div>
+    <div><label class="block font-mono text-xs text-slate-400 mb-1">Classification label</label><input id="publicPageHeroTag" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2.5 text-white" maxlength="120" /></div>
+  </div>
+  <div class="glass-panel rounded-2xl p-6 border border-slate-700 space-y-5">
+    <div class="flex flex-wrap justify-between items-center gap-3"><div><h3 class="font-display text-xl font-bold text-white">Public Pages &amp; Sections</h3><p class="text-xs text-slate-400 mt-1">Each section becomes a part of the scrolling public welcome page. Add as many as needed.</p></div><button class="px-4 py-2 rounded-lg bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 font-mono text-xs" onclick="addPublicPageSection()" type="button">＋ ADD PAGE / SECTION</button></div>
+    <div id="publicPageSectionsEditor" class="space-y-5"></div>
+  </div>
+  <div class="flex flex-wrap justify-between gap-3">
+    <button class="px-5 py-3 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-mono text-xs uppercase" onclick="resetPublicPageToDefault()" type="button">↺ Reset to Default</button>
+    <button class="px-7 py-3 rounded-lg bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-display font-bold uppercase tracking-wider" onclick="publishPublicPage()" type="button">✓ Publish Public Page</button>
+  </div>
+  <p class="font-mono text-[10px] text-slate-500">Image uploads use Firebase Storage. If uploads are denied, Firebase Storage must be enabled and its rules configured. Page text is saved in the existing Firestore state document.</p>
+</section>
+
 </main>
 <!-- ========================================================= -->
 <!-- ALWAYS-ACCESSIBLE FLOATING POP-OUT CHAT BOX               -->
@@ -2031,6 +2044,7 @@
     // Default Portal State with Permanent Agents
     /* __KGIA_DEFAULT_STATE_START__ */
     const DEFAULT_STATE = {
+      "publicPage": null,
       "welcome": {
         "subtitle": "// CLASSIFIED DIRECTIVE • CLEARANCE VERIFIED",
         "title": "Welcome to the Kurtis Gravin Intelligence Agency",
@@ -2446,6 +2460,25 @@
       }));
     }
 
+    function normalizePublicPage(raw) {
+      if (!raw || typeof raw !== "object" || !Array.isArray(raw.pages)) return null;
+      const clean = (v, max) => String(v == null ? "" : v).slice(0, max);
+      return {
+        heroTitle: clean(raw.heroTitle, 180), heroSubtitle: clean(raw.heroSubtitle, 700), heroTag: clean(raw.heroTag, 120),
+        pages: raw.pages.slice(0, 30).map((p, i) => ({
+          id: clean(p && p.id || `public_${i}`, 80), title: clean(p && p.title, 180), body: clean(p && p.body, 12000),
+          imageUrl: (() => {
+            const url = clean(p && p.imageUrl, 2000);
+            if (i === 1 && url.includes("photo-1587202372775-e229f172b9d7")) return "https://images.unsplash.com/photo-1681701071885-472d44ab90d0?auto=format&fit=crop&w=1800&q=90";
+            if (i === 6 && url.includes("photo-1518770660439-4636190af475")) return "https://images.unsplash.com/photo-1503372263504-5652b96bcbdf?auto=format&fit=crop&w=1800&q=90";
+            return url;
+          })(),
+          imageAlt: i === 1 && clean(p && p.imageUrl, 2000).includes("photo-1587202372775-e229f172b9d7") ? "Toronto skyline with the CN Tower rising above the waterfront" : i === 6 && clean(p && p.imageUrl, 2000).includes("photo-1518770660439-4636190af475") ? "Toronto skyline and CN Tower viewed across Lake Ontario" : clean(p && p.imageAlt, 240),
+          caption: i === 1 && clean(p && p.imageUrl, 2000).includes("photo-1587202372775-e229f172b9d7") ? "TORONTO // WATERFRONT SKYLINE" : i === 6 && clean(p && p.imageUrl, 2000).includes("photo-1518770660439-4636190af475") ? "TORONTO // CN TOWER AND LAKE ONTARIO" : clean(p && p.caption, 160)
+        }))
+      };
+    }
+
     function normalizeState(raw, vaultFallback = null, isCloudAuthoritative = false) {
       const base = JSON.parse(JSON.stringify(DEFAULT_STATE));
       if (!raw || typeof raw !== "object") {
@@ -2589,6 +2622,7 @@
 
       return {
         welcome: { ...base.welcome, ...(raw.welcome || {}) },
+        publicPage: normalizePublicPage(raw.publicPage),
         users: mergedUsers,
         deletedUserIds,
         deletedAssignmentIds,
@@ -2720,6 +2754,12 @@
     let firestoreRunTxFn = null;
     let firestoreOnSnapshotFn = null;
     let firestoreCollectionFn = null;
+    let firebaseStorage = null;
+    let firebaseStorageRefFn = null;
+    let firebaseUploadBytesFn = null;
+    let firebaseGetDownloadURLFn = null;
+    let publicPageDraft = null;
+    let defaultPublicMainHtml = null;
     // ----- activity log -----
     const ACTIVITY_COLLECTION = "rzia_activity";
     const ACTIVITY_LOCAL_KEY = "rzia_activity_local_v1";
@@ -3480,6 +3520,7 @@
           activityPrev = activitySnapshot();
           syncAllSyncStorageLayers(appState);
           renderLogos();
+          renderPublicPage();
           if (getCurrentUser()) renderAll();
           enforceWebsiteClosureForActiveSession();
         }
@@ -3492,6 +3533,7 @@
         appState = loadLocalState();
         activityPrev = activitySnapshot();
         renderLogos();
+        renderPublicPage();
         if (getCurrentUser()) renderAll();
         enforceWebsiteClosureForActiveSession();
       }
@@ -3517,6 +3559,7 @@
         appState = normalizeState(appState, idbState || cacheState, false);
         syncAllSyncStorageLayers(appState);
         renderLogos();
+        renderPublicPage();
         if (getCurrentUser()) renderAll();
       }
     })();
@@ -3525,6 +3568,7 @@
     // SCREEN NAVIGATION, LOADING SEQUENCE & AUTHENTICATION
     // =========================================================
     function showLandingScreen() {
+      renderPublicPage();
       document.getElementById("landingScreen").classList.remove("hidden");
       document.getElementById("loginScreen").classList.add("hidden");
       document.getElementById("loginLoadingScreen").classList.add("hidden");
@@ -3953,6 +3997,147 @@
       renderLogos();
       await persistState(true);
       showToast("Restored default KGIA star insignia.", "info");
+    }
+
+    // =========================================================
+    // PUBLIC WELCOME PAGE EDITOR (DIRECTOR ADMIN)
+    // =========================================================
+    function getDefaultPublicPageData() {
+      const root = document.querySelector("#landingScreen main");
+      const hero = root && root.querySelector(".public-hero");
+      const pages = root ? Array.from(root.querySelectorAll(".public-story-section")).map((section, i) => {
+        const heading = section.querySelector("h3");
+        const image = section.querySelector("img");
+        const caption = section.querySelector("figcaption");
+        const bodyParts = Array.from(section.querySelectorAll("p")).map(p => p.innerText.trim()).filter(Boolean);
+        return { id: `public_default_${i}`, title: heading ? heading.innerText.trim() : `Information ${i+1}`,
+          body: bodyParts.join("\n\n"), imageUrl: image ? image.getAttribute("src") || "" : "",
+          imageAlt: image ? image.getAttribute("alt") || "Agency technology image" : "", caption: caption ? caption.innerText.trim() : "" };
+      }) : [];
+      return { heroTitle: hero && hero.querySelector("h2") ? hero.querySelector("h2").innerText.trim() : "DO NOT DEFY US",
+        heroSubtitle: hero && hero.querySelector("p") ? hero.querySelector("p").innerText.trim() : "",
+        heroTag: hero && hero.querySelector("div") ? hero.querySelector("div").innerText.trim() : "CLASSIFIED GOVERNMENT INTELLIGENCE NETWORK", pages };
+    }
+
+    function getPublicPageData() {
+      if (appState.publicPage) return normalizePublicPage(appState.publicPage);
+      return getDefaultPublicPageData();
+    }
+
+    function renderPublicPage() {
+      const root = document.querySelector("#landingScreen main");
+      if (!root) return;
+      if (!defaultPublicMainHtml) defaultPublicMainHtml = root.innerHTML;
+      const data = appState.publicPage;
+      if (!data) { root.innerHTML = defaultPublicMainHtml; bindPublicScrollCue(); return; }
+      const safe = normalizePublicPage(data);
+      const pageHtml = safe.pages.map((page, i) => {
+        const paragraphs = page.body.split(/\n\s*\n/).map(t => t.trim()).filter(Boolean)
+          .map(t => `<p class="text-slate-300 leading-8 text-sm sm:text-base">${escapeHtml(t).replace(/\n/g,"<br>")}</p>`).join("");
+        const image = page.imageUrl ? `<figure class="public-image-figure"><img alt="${escapeHtml(page.imageAlt || page.title)}" class="public-editorial-image" loading="lazy" src="${escapeHtml(page.imageUrl)}"/>${page.caption ? `<figcaption>${escapeHtml(page.caption)}</figcaption>` : ""}</figure>` : "";
+        return `<section class="public-story-section public-story-section-wide" id="public-page-section-${i}"><h3 class="font-display text-2xl font-bold text-white">${escapeHtml(page.title || `Information ${i+1}`)}</h3>${image}${paragraphs}</section>`;
+      }).join("");
+      root.innerHTML = `<div class="public-hero text-center space-y-6"><div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 font-mono text-xs uppercase tracking-widest">${escapeHtml(safe.heroTag || "KGIA PUBLIC INFORMATION")}</div><h2 class="public-hero-title font-display text-6xl sm:text-7xl lg:text-8xl font-bold tracking-wider title-gradient drop-shadow-[0_0_30px_rgba(127,220,245,0.35)]">${escapeHtml(safe.heroTitle || "KGIA")}</h2><p class="font-mono text-sm text-slate-300 max-w-2xl mx-auto">${escapeHtml(safe.heroSubtitle || "")}</p></div><button aria-label="Scroll down to explore more of the public page" class="public-scroll-cue" onclick="document.getElementById('public-page-section-0')?.scrollIntoView({behavior:'smooth',block:'start'})" type="button"><span class="public-scroll-line"></span><span class="public-scroll-label">SCROLL DOWN TO EXPLORE</span><span aria-hidden="true" class="public-scroll-arrow">⌄</span><span class="public-scroll-subtext">MORE INFORMATION BELOW · CLICK TO EXPLORE</span></button>${pageHtml || `<section class="public-story-section"><h3 class="font-display text-2xl font-bold text-white">Public information coming soon</h3></section>`}`;
+      bindPublicScrollCue();
+    }
+
+    function bindPublicScrollCue() {
+      const cue = document.querySelector("#landingScreen .public-scroll-cue");
+      if (!cue || cue.dataset.bound) return;
+      cue.dataset.bound = "1";
+      cue.addEventListener("click", () => {
+        const first = document.querySelector("#landingScreen .public-story-section");
+        if (first) first.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+
+    function renderPublicPageEditor() {
+      if (!requireAdminAccess()) return;
+      const data = publicPageDraft || getPublicPageData();
+      publicPageDraft = JSON.parse(JSON.stringify(data));
+      const heroTitle = document.getElementById("publicPageHeroTitle");
+      const heroSubtitle = document.getElementById("publicPageHeroSubtitle");
+      const heroTag = document.getElementById("publicPageHeroTag");
+      if (heroTitle) heroTitle.value = publicPageDraft.heroTitle || "";
+      if (heroSubtitle) heroSubtitle.value = publicPageDraft.heroSubtitle || "";
+      if (heroTag) heroTag.value = publicPageDraft.heroTag || "";
+      const list = document.getElementById("publicPageSectionsEditor");
+      if (!list) return;
+      list.innerHTML = publicPageDraft.pages.map((page, i) => `<div class="rounded-xl border border-slate-700 bg-slate-950/60 p-4 space-y-3" data-public-page-index="${i}"><div class="flex justify-between items-center gap-2"><h4 class="font-display font-bold text-white">PAGE / SECTION ${i+1}</h4><button class="text-xs font-mono text-red-300 hover:text-red-200" onclick="removePublicPageSection(${i})" type="button">REMOVE</button></div><label class="block font-mono text-xs text-slate-400">Section heading<input data-page-field="title" class="mt-1 w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-white" maxlength="180" value="${escapeHtml(page.title)}"></label><label class="block font-mono text-xs text-slate-400">Section text<textarea data-page-field="body" class="mt-1 w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-white" rows="6" maxlength="12000">${escapeHtml(page.body)}</textarea></label><div class="grid md:grid-cols-2 gap-3"><label class="block font-mono text-xs text-slate-400">Image URL<input data-page-field="imageUrl" id="publicPageImageUrl${i}" class="mt-1 w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-white" value="${escapeHtml(page.imageUrl)}" placeholder="https://..."></label><label class="block font-mono text-xs text-slate-400">Image caption<input data-page-field="caption" class="mt-1 w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-white" maxlength="160" value="${escapeHtml(page.caption)}"></label></div><div class="flex flex-wrap items-center gap-3"><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-slate-800 border border-slate-600 text-xs text-slate-200 cursor-pointer">📁 Choose image from computer<input class="hidden" type="file" accept="image/*" onchange="uploadPublicPageImage(event,${i})"></label><label class="flex-1 min-w-[180px] block font-mono text-xs text-slate-400">Image description<input data-page-field="imageAlt" class="mt-1 w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-white" maxlength="240" value="${escapeHtml(page.imageAlt)}"></label></div>${page.imageUrl ? `<img class="max-h-36 max-w-full object-contain border border-slate-700" src="${escapeHtml(page.imageUrl)}" alt="Current image preview">` : `<p class="text-xs text-slate-500">No image selected for this section.</p>`}</div>`).join("");
+    }
+
+    function readPublicPageEditor() {
+      const pages = Array.from(document.querySelectorAll("#publicPageSectionsEditor [data-public-page-index]")).map((card, i) => {
+        const val = field => { const el = card.querySelector(`[data-page-field="${field}"]`); return el ? el.value.trim() : ""; };
+        return { id: `public_${i}_${Date.now().toString(36)}`, title: val("title"), body: val("body"), imageUrl: val("imageUrl"), caption: val("caption"), imageAlt: val("imageAlt") };
+      });
+      return { heroTitle: document.getElementById("publicPageHeroTitle").value.trim(), heroSubtitle: document.getElementById("publicPageHeroSubtitle").value.trim(), heroTag: document.getElementById("publicPageHeroTag").value.trim(), pages };
+    }
+
+    function addPublicPageSection() {
+      if (!requireAdminAccess()) return;
+      const current = readPublicPageEditor();
+      current.pages.push({ id: `public_new_${Date.now()}`, title: "New Information Page", body: "Add your public information here.", imageUrl: "", imageAlt: "", caption: "" });
+      publicPageDraft = current;
+      renderPublicPageEditor();
+    }
+
+    function removePublicPageSection(index) {
+      if (!requireAdminAccess()) return;
+      const current = readPublicPageEditor();
+      current.pages.splice(index, 1);
+      publicPageDraft = current;
+      renderPublicPageEditor();
+    }
+
+    async function uploadPublicPageImage(event, index) {
+      if (!requireAdminAccess()) { if (event.target) event.target.value = ""; return; }
+      const file = event.target && event.target.files ? event.target.files[0] : null;
+      if (!file) return;
+      if (!file.type.startsWith("image/")) { showToast("Please choose an image file.", "error"); return; }
+      if (file.size > 5 * 1024 * 1024) { showToast("Images must be 5 MB or smaller.", "error"); return; }
+      if (!firebaseStorage || !firebaseStorageRefFn || !firebaseUploadBytesFn || !firebaseGetDownloadURLFn) { showToast("Firebase Storage is not available. Enable Storage for this Firebase project first.", "error"); event.target.value = ""; return; }
+      try {
+        const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_").slice(-80);
+        const imageRef = firebaseStorageRefFn(firebaseStorage, `kgia_public_page/${Date.now()}_${index}_${safeName}`);
+        await firebaseUploadBytesFn(imageRef, file, { contentType: file.type });
+        const url = await firebaseGetDownloadURLFn(imageRef);
+        const urlInput = document.getElementById(`publicPageImageUrl${index}`);
+        if (urlInput) urlInput.value = url;
+        const status = document.getElementById("publicPageSyncStatus");
+        if (status) status.textContent = "IMAGE UPLOADED — PUBLISH TO APPLY";
+        showToast("Image uploaded to Firebase Storage. Publish the page to apply it.", "success");
+      } catch (err) {
+        console.error("Public page image upload failed:", err);
+        showToast("Image upload failed. Check Firebase Storage setup and Storage Rules.", "error");
+      }
+    }
+
+    async function publishPublicPage() {
+      if (!requireAdminAccess()) return;
+      if (!isCloudConnected()) { showToast("Connect Firebase Cloud Sync before publishing public-page changes.", "error"); return; }
+      const previous = appState.publicPage;
+      appState.publicPage = normalizePublicPage(readPublicPageEditor());
+      const saved = await persistState(true, true);
+      if (!saved) { appState.publicPage = previous; showToast("Firebase did not confirm the save. Check Firestore Rules and try again.", "error"); return; }
+      renderPublicPage();
+      const status = document.getElementById("publicPageSyncStatus");
+      if (status) status.textContent = "PUBLISHED TO FIREBASE";
+      showToast("Public welcome page published to Firebase.", "success");
+    }
+
+    async function resetPublicPageToDefault() {
+      if (!requireAdminAccess()) return;
+      if (!isCloudConnected()) { showToast("Connect Firebase Cloud Sync before resetting the public page.", "error"); return; }
+      if (!confirm("Reset the public welcome page to the built-in default? This replaces the currently published public-page edits.")) return;
+      const previous = appState.publicPage;
+      appState.publicPage = null;
+      const saved = await persistState(true, true);
+      if (!saved) { appState.publicPage = previous; showToast("Firebase did not confirm the reset. No reset was published.", "error"); return; }
+      publicPageDraft = null;
+      renderPublicPage();
+      renderPublicPageEditor();
+      showToast("Public welcome page restored to its built-in default.", "success");
     }
 
     // =========================================================
@@ -4498,7 +4683,7 @@
       const admin = isAdminUser(user);
       const junior = isJuniorAdminUser(user);
       const senior = isSeniorAdminUser(user);
-      const vis = { cmd: admin || junior || senior, activity: admin || junior || senior, pov: admin, roster: admin, ranks: admin || senior, emergency: true, sitecontrol: admin };
+      const vis = { cmd: admin || junior || senior, activity: admin || junior || senior, pov: admin, roster: admin, ranks: admin || senior, emergency: true, sitecontrol: admin, publicpage: admin };
       Object.keys(vis).forEach(t => {
         const b = document.getElementById(`tabBtn-${t}`);
         if (b) b.classList.toggle("hidden", !vis[t]);
@@ -4587,7 +4772,7 @@
     }
 
     function switchTab(tabName) {
-      const fullAdminOnlyTabs = ["pov", "roster", "sitecontrol"];
+      const fullAdminOnlyTabs = ["roster", "sitecontrol", "publicpage"];
       if (fullAdminOnlyTabs.includes(tabName) && !isAdminUser()) {
         showToast("ACCESS DENIED: Admin clearance required.", "error");
         return;
@@ -4602,13 +4787,13 @@
       }
 
       {
-        const order = ["welcome", "rankings", "assignments", "council", "cmd", "pov", "roster", "activity", "ranks", "emergency", "sitecontrol"];
+        const order = ["welcome", "rankings", "assignments", "council", "cmd", "roster", "activity", "ranks", "sitecontrol", "publicpage", "emergency"];
         document.body.dataset.tabDir = order.indexOf(tabName) >= order.indexOf(activeTab) ? "r" : "l";
       }
       activeTab = tabName;
       markTabAsSeen(tabName);
 
-      const allTabs = ["welcome", "rankings", "assignments", "council", "cmd", "pov", "roster", "activity", "ranks", "emergency", "sitecontrol"];
+      const allTabs = ["welcome", "rankings", "assignments", "council", "cmd", "roster", "activity", "ranks", "sitecontrol", "publicpage", "emergency"];
       allTabs.forEach(t => {
         const view = document.getElementById(`view-${t}`);
         const btn = document.getElementById(`tabBtn-${t}`);
@@ -4633,6 +4818,7 @@
       if (tabName === "cmd") renderAssignmentCmd();
       if (tabName === "activity") renderActivityMonitor();
       if (tabName === "sitecontrol") { renderSiteControlPanel(); renderSiteReopenRequests(); }
+      if (tabName === "publicpage") renderPublicPageEditor();
       if (tabName === "sitecontrol") renderSiteControlPanel();
     }
 
@@ -4709,7 +4895,7 @@
       const cmdTabBtn = document.getElementById("tabBtn-cmd");
       if (cmdTabBtn) cmdTabBtn.classList.toggle("hidden", !(admin || juniorAdmin || isSeniorAdminUser(user)));
 
-      ["pov", "roster"].forEach(t => {
+      ["roster"].forEach(t => {
         const btn = document.getElementById(`tabBtn-${t}`);
         if (btn) btn.classList.toggle("hidden", !admin);
       });
@@ -4719,7 +4905,7 @@
       const emergencyBtn = document.getElementById("tabBtn-emergency");
       if (emergencyBtn) emergencyBtn.classList.remove("hidden");
 
-      if (!admin && ["pov", "roster", "ranks"].includes(activeTab)) {
+      if (!admin && ["roster", "ranks"].includes(activeTab)) {
         activeTab = "welcome";
       }
       if (!admin && !juniorAdmin && !isSeniorAdminUser(user) && (activeTab === "cmd" || activeTab === "activity")) {
@@ -4735,8 +4921,6 @@
         renderAssignmentCmd();
       }
       if (admin) {
-        renderPovDropdown();
-        renderPovMonitor();
         const rosterBody = document.getElementById("rosterTableBody");
         const isEditingRoster = rosterBody && document.activeElement && rosterBody.contains(document.activeElement);
         if (!isEditingRoster) {
@@ -4751,7 +4935,7 @@
       renderComms();
       updateTabNotificationDots();
 
-      const allTabs = ["welcome", "rankings", "assignments", "council", "cmd", "pov", "roster", "activity", "ranks", "emergency"];
+      const allTabs = ["welcome", "rankings", "assignments", "council", "cmd", "roster", "activity", "ranks", "sitecontrol", "publicpage", "emergency"];
       allTabs.forEach(t => {
         const view = document.getElementById(`view-${t}`);
         const btn = document.getElementById(`tabBtn-${t}`);
@@ -6166,75 +6350,8 @@
         });
       }, 1000);
     }
-
     // =========================================================
-    // TAB 06: AGENT POV MONITOR (ADMIN)
-    // =========================================================
-    function renderPovDropdown() {
-      const sel = document.getElementById("povSelectUser");
-      if (!sel) return;
-      const prev = sel.value;
-      sel.innerHTML = (appState.users || [])
-        .map(u => `<option value="${u.id}">${escapeHtml(u.username)}</option>`)
-        .join("");
-      if (prev && Array.from(sel.options).some(o => o.value === prev)) {
-        sel.value = prev;
-      }
-    }
-
-    function renderPovMonitor() {
-      const sel = document.getElementById("povSelectUser");
-      const disp = document.getElementById("povMonitorDisplay");
-      if (!sel || !disp) return;
-
-      const target = (appState.users || []).find(u => u.id === sel.value) || (appState.users || [])[0];
-      if (!target) return;
-
-      const r = getRankDetails(target.stars);
-      const missions = (appState.assignments || []).filter(a => a.targetUserId === target.id);
-      const roles = Array.isArray(target.councilRoles) ? target.councilRoles : [];
-
-      disp.innerHTML = `
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-4">
-          <div>
-            <span class="font-mono text-[10px] uppercase tracking-widest text-cyan-400">LIVE AGENT SNAPSHOT</span>
-            <h3 class="font-display text-2xl font-bold text-white">${userNamePlaquesHtml(target)}</h3>
-            <p class="font-mono text-xs text-amber-300">${escapeHtml(r.symbol)} Rank ${r.rankNumber}: ${escapeHtml(r.title)} (${r.stars} ★)</p>
-          </div>
-          <div class="font-mono text-xs text-slate-300">
-            Clearance: <span class="text-cyan-300 font-bold">${isAdminUser(target) ? "ADMIN" : isSeniorAdminUser(target) ? "SENIOR ADMIN" : isJuniorAdminUser(target) ? "JUNIOR ADMIN" : "STANDARD AGENT"}</span>
-          </div>
-        </div>
-        <div class="space-y-2">
-          <div class="font-mono text-xs text-slate-400">High Council Roles:</div>
-          <div class="flex flex-wrap gap-2">
-            ${
-              roles.length > 0
-                ? roles.map(rl => `<span class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/40 font-mono text-xs text-amber-300">${escapeHtml(rl)}</span>`).join("")
-                : `<span class="font-mono text-xs text-slate-500">None assigned</span>`
-            }
-          </div>
-        </div>
-        <div class="space-y-2">
-          <div class="font-mono text-xs text-slate-400">Assigned Missions (${missions.length}):</div>
-          ${
-            missions.length > 0
-              ? missions
-                  .map(
-                    m => `<div class="rounded-xl bg-slate-950/80 border border-slate-800 px-4 py-3 flex items-center justify-between gap-2 font-mono text-xs">
-                      <span class="text-white">${escapeHtml(m.title)} (+${m.stars} ★)</span>
-                      <span class="text-cyan-300">${escapeHtml(m.status)}</span>
-                    </div>`
-                  )
-                  .join("")
-              : `<div class="font-mono text-xs text-slate-500">No missions assigned to this agent.</div>`
-          }
-        </div>
-      `;
-    }
-
-    // =========================================================
-    // TAB 07: ROSTER CONTROL & JUNIOR ADMIN MANAGEMENT
+    // TAB 06: ROSTER CONTROL & JUNIOR ADMIN MANAGEMENT
     // =========================================================
     function renderRosterControl() {
       const tbody = document.getElementById("rosterTableBody");
@@ -7080,6 +7197,16 @@
         firestoreRunTxFn = typeof runTransaction === "function" ? runTransaction : null;
         firestoreOnSnapshotFn = onSnapshot;
         firestoreCollectionFn = collection;
+        try {
+          const storageModule = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js");
+          firebaseStorage = storageModule.getStorage(fbApp);
+          firebaseStorageRefFn = storageModule.ref;
+          firebaseUploadBytesFn = storageModule.uploadBytes;
+          firebaseGetDownloadURLFn = storageModule.getDownloadURL;
+        } catch (storageErr) {
+          console.warn("Firebase Storage unavailable; public-page image uploads are disabled.", storageErr);
+          firebaseStorage = null;
+        }
         subscribeActivityLog({ collection, query, orderBy, limit });
 
         if (unsubscribeSnapshot) {
@@ -7102,6 +7229,7 @@
               rememberCloudIds(appState);
               syncAllSyncStorageLayers(appState);
               renderLogos();
+              renderPublicPage();
               await enforceWebsiteClosureForActiveSession();
               if (getCurrentUser()) {
                 lastCommsRenderSig = "";
@@ -7559,13 +7687,13 @@
  window.addEventListener('scroll',update,{passive:true});
  window.addEventListener('resize',update);
  update();
- const sections=landing.querySelectorAll('.public-story-section');
- if('IntersectionObserver' in window){
-  const observer=new IntersectionObserver(entries=>{
-   entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('public-visible');observer.unobserve(entry.target);}});
-  },{threshold:.08,rootMargin:'0px 0px -35px 0px'});
-  sections.forEach(section=>observer.observe(section));
- } else sections.forEach(section=>section.classList.add('public-visible'));
+ // Content is visible by default; no IntersectionObserver is required.
+ landing.querySelectorAll('.public-story-section').forEach(section=>{
+  section.classList.add('public-visible');
+  section.style.opacity='1';
+  section.style.visibility='visible';
+  section.style.transform='none';
+ });
 })();
 </script>
 </body>
